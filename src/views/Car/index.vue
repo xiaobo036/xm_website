@@ -30,7 +30,7 @@
   import * as THREE from "three";
   import { GLTF, OrbitControls } from "three/examples/jsm/Addons.js";
   import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
-  import { onMounted, ref } from "vue";
+  import { inject, onMounted, ref } from "vue";
 
   interface Vector {
     x: number;
@@ -93,6 +93,8 @@
   const fullscreenLoading = ref(true);
   const autoRotate = ref(false);
 
+  const baseUrl = inject('baseUrl');
+
   const defaultPosition: Vector = { x: 0, y: 0, z: 0 };
   const defaultScale: Vector = { x: 1, y: 1, z: 1 };
   const defaultTarget: Vector = { x: 0, y: 0, z: 0 };
@@ -122,7 +124,7 @@
     element.appendChild(renderer.domElement);
 
     const textureLoader = new THREE.TextureLoader();
-    textureLoader.load("background.jpg", (texture) => {
+    textureLoader.load(`${baseUrl}/bg.jpg`, (texture) => {
       scene.background = texture;
     });
 
@@ -140,7 +142,7 @@
     const loader = new GLTFLoader();
 
     loader.load(
-      "xiaomi-su7.glb",
+      `${baseUrl}/3d-model.glb`,
       (gltf: GLTF) => {
         const model = gltf.scene;
         model.scale.set(scale.x, scale.y, scale.z);

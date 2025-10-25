@@ -22,8 +22,10 @@ for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
   app.component(key, component);
 }
 
+app.config.globalProperties.$baseUrl = import.meta.env.VITE_API_BASE_URL;
 app.config.globalProperties.$http = http;
 
 app.provide("http", http);
+app.provide("baseUrl", import.meta.env.VITE_API_BASE_URL);
 
 app.use(router).use(ElementPlus).mount("#app");
