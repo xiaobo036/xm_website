@@ -10,13 +10,9 @@ import { visualizer } from "rollup-plugin-visualizer";
 import compression from "vite-plugin-compression";
 
 export default defineConfig(({ command }) => ({
-  base: "/xiaomi-web/",
+  // base: "/xiaomi-web/",
   plugins: [
     vue(),
-    mockDevServerPlugin({
-      prefix: "/api", // 可选，API前缀
-      include: "src/mock/**/*.mock.{js,ts}", // 指定mock文件路径
-    }),
     AutoImport({
       resolvers: [ElementPlusResolver()],
       imports: ["vue", "vue-router", "pinia"],
@@ -27,7 +23,7 @@ export default defineConfig(({ command }) => ({
       dts: "src/components.d.ts",
     }),
     viteVConsole({
-      entry: [path.resolve("src/main.ts")], // entry for each page, different from the above
+      entry: [path.resolve("src/main.ts")],
       enabled: command !== "build",
       config: {
         maxLogNumber: 1000,

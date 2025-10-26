@@ -30,7 +30,7 @@
   import * as THREE from "three";
   import { GLTF, OrbitControls } from "three/examples/jsm/Addons.js";
   import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
-  import { onMounted, ref } from "vue";
+  import { inject, onMounted, ref } from "vue";
 
   interface Vector {
     x: number;
@@ -52,9 +52,8 @@
     background: "rgba(0, 0, 0, 0.7)",
   });
 
-  const music = new Audio(
-    "https://lx-sycdn.kuwo.cn/2b8fbde61e11f25b6b8eaf0c42d114c3/682097ca/resource/n2/59/34/186006075.mp3"
-  );
+  const music = new Audio('https://lv-sycdn.kuwo.cn/0bba2121ccef2f6f875d73d7393de15c/68fc92e8/resource/30106/trackmedia/M500002OqCe33koIGB.mp3');
+  
   music.loop = true;
 
   const navList = ref([
@@ -93,6 +92,8 @@
   const fullscreenLoading = ref(true);
   const autoRotate = ref(false);
 
+  const baseUrl = inject('baseUrl');
+
   const defaultPosition: Vector = { x: 0, y: 0, z: 0 };
   const defaultScale: Vector = { x: 1, y: 1, z: 1 };
   const defaultTarget: Vector = { x: 0, y: 0, z: 0 };
@@ -122,7 +123,7 @@
     element.appendChild(renderer.domElement);
 
     const textureLoader = new THREE.TextureLoader();
-    textureLoader.load("background.jpg", (texture) => {
+    textureLoader.load(`bg.jpg`, (texture) => {
       scene.background = texture;
     });
 
@@ -140,7 +141,7 @@
     const loader = new GLTFLoader();
 
     loader.load(
-      "xiaomi-su7.glb",
+      `3d-model.glb`,
       (gltf: GLTF) => {
         const model = gltf.scene;
         model.scale.set(scale.x, scale.y, scale.z);
@@ -202,7 +203,7 @@
 
     await load3DModel(
       bigDOM.value as HTMLElement,
-      { x: 0, y: 2, z: 5 },
+      { x: 0, y: 2, z: 6 },
       defaultScale,
       {
         x: 0,
