@@ -22,6 +22,7 @@ declare module "three/examples/jsm/loaders/GLTFLoader" {
 
 interface ImportMetaEnv {
   readonly VITE_API_BASE_URL: string
+  readonly VITE_APP_CAR_MUSIC: string
   // 这里可以添加其他环境变量的类型声明
 }
 

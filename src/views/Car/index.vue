@@ -52,9 +52,8 @@
     background: "rgba(0, 0, 0, 0.7)",
   });
 
-  const music = new Audio(
-    "https://lx-sycdn.kuwo.cn/2b8fbde61e11f25b6b8eaf0c42d114c3/682097ca/resource/n2/59/34/186006075.mp3"
-  );
+  const music = new Audio('https://lv-sycdn.kuwo.cn/0bba2121ccef2f6f875d73d7393de15c/68fc92e8/resource/30106/trackmedia/M500002OqCe33koIGB.mp3');
+  
   music.loop = true;
 
   const navList = ref([
@@ -124,7 +123,7 @@
     element.appendChild(renderer.domElement);
 
     const textureLoader = new THREE.TextureLoader();
-    textureLoader.load(`${baseUrl}/bg.jpg`, (texture) => {
+    textureLoader.load(`bg.jpg`, (texture) => {
       scene.background = texture;
     });
 
@@ -142,7 +141,7 @@
     const loader = new GLTFLoader();
 
     loader.load(
-      `${baseUrl}/3d-model.glb`,
+      `3d-model.glb`,
       (gltf: GLTF) => {
         const model = gltf.scene;
         model.scale.set(scale.x, scale.y, scale.z);
@@ -204,7 +203,7 @@
 
     await load3DModel(
       bigDOM.value as HTMLElement,
-      { x: 0, y: 2, z: 5 },
+      { x: 0, y: 2, z: 6 },
       defaultScale,
       {
         x: 0,
