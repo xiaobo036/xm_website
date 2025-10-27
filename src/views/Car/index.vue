@@ -30,7 +30,7 @@
   import * as THREE from "three";
   import { GLTF, OrbitControls } from "three/examples/jsm/Addons.js";
   import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
-  import { inject, onMounted, ref } from "vue";
+  import { onMounted, ref } from "vue";
 
   interface Vector {
     x: number;
@@ -91,8 +91,6 @@
   const navListDOM = ref<HTMLElement[]>();
   const fullscreenLoading = ref(true);
   const autoRotate = ref(false);
-
-  const baseUrl = inject('baseUrl');
 
   const defaultPosition: Vector = { x: 0, y: 0, z: 0 };
   const defaultScale: Vector = { x: 1, y: 1, z: 1 };

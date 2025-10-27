@@ -18,12 +18,14 @@
     </el-col>
     <el-col :xl="16" :lg="16" :md="16" :sm="12" :xs="12">
       <ul class="topbar-navlist">
+        
         <a
           v-for="line in props.navList"
           :key="line.id"
-          :href="line.href"
+          :href="getFullPath(line.href)"
           target="_blank"
         >
+        {{ getFullPath(line.href) }}
           <li class="navlist-item" :class="[line.active ? 'active' : '']"
             >{{ line.name }}
           </li>

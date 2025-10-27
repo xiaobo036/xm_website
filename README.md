@@ -1,6 +1,6 @@
 ## 项目介绍
 
-本项目是一个基于Vue.js框架开发的小米官网项目，包含了首页、商城、小米汽车、澎湃OS等模块。项目采用Vue CLI进行构建，使用了Vue Router进行路由管理，Vuex进行状态管理，Element UI进行组件库的引入，Axios进行数据请求，以及使用了Vue CLI插件进行代码的压缩和优化。
+本项目是一个基于Vue.js框架开发的小米官网项目，包含了首页、商城、小米汽车、澎湃OS等模块。项目采用Vue CLI进行构建，使用了Vue Router进行路由管理，Pinia进行状态管理，Element Plus进行组件库的引入，Axios进行数据请求，并且使用了Threejs处理3D模型的加载渲染，用于学习Vue3、Typescript以及其他流行技术栈。
 
 ## 项目功能
 

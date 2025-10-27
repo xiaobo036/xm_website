@@ -2,13 +2,9 @@ import axios from "axios";
 import { useRouter } from "vue-router";
 import { ElMessage } from "element-plus";
 
-let baseUrl = "localhost:3000/api/v1";
+let baseUrl = `${window.origin}/api/v1`;
 
 const router = useRouter();
-
-if (process.env.NODE_ENV === "production") {
-  baseUrl = "localhost:3000/api/v1";
-}
 
 const httpClient = axios.create({
   baseURL: `http://${baseUrl}`,

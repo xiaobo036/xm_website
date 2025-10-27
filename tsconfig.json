@@ -5,10 +5,12 @@
     { "path": "./tsconfig.node.json" }
   ],
   "compilerOptions": {
+    "module": "NodeNext", // 模块系统
     "baseUrl": "./src",
-    "paths": {
-      "@/*": ["*", "types/*"]
-    },
-    "typeRoots": ["node_modules/@types", "./types"]
+    "paths": { "@/*": ["*"] }, // 简化路径映射
+    "typeRoots": ["node_modules/@types", "./src/types"], // 统一类型声明目录
+    "strict": true, // 开启严格类型检查（根据项目需求调整）
+    "moduleResolution": "NodeNext", // 推荐现代模块解析方式
+    "esModuleInterop": true // 兼容 CommonJS 和 ES 模块
   }
 }

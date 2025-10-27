@@ -1,11 +1,9 @@
-export const BASE_PATH = "/xiaomi-web";
+// path.ts
+// 从 Vite 环境变量中获取，注意变量名前缀 VITE_
+const isProd = import.meta.env.MODE === "development";
+const prefix = import.meta.env.VITE_BASE_URL || ""; // 默认为空
 
 export const getFullPath = (path: string): string => {
-  // 如果路径已经包含基础路径，则直接返回
-  if (path.startsWith(BASE_PATH)) {
-    return path;
-  }
-  // 确保路径以 / 开头
-  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  return `${BASE_PATH}${normalizedPath}`;
+  console.log(path,'getFullPath');
+  return isProd ? `${prefix}${path}` : path;
 };
